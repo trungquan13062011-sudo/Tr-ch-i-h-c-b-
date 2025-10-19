@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trò chơi hỏi vui</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+    .quiz-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 320px;
+    }
+    button {
+      background: #66a6ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+    button:hover {
+      background: #558de8;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box" id="quizBox">
+    <h2 id="question">Bạn thích ăn món gì nhất?</h2>
+    <button onclick="nextQuestion('A')">Phở</button>
+    <button onclick="nextQuestion('B')">Cơm tấm</button>
+  </div>
+
+  <script>
+    let current = 1;
+
+    function nextQuestion(answer) {
+      const quizBox = document.getElementById('quizBox');
+      if (current === 1) {
+        quizBox.innerHTML = `
+          <h2>Bạn thích uống gì nhất?</h2>
+          <button onclick="nextQuestion('A')">Trà sữa</button>
+          <button onclick="nextQuestion('B')">Nước ngọt</button>
+        `;
+        current++;
+      } else {
+        quizBox.innerHTML = `<h2>Cảm ơn bạn đã tham gia trò chơi 😄</h2>`;
+      }
+    }
+  </script>
+</body>
+</html>
